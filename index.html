@@ -1,0 +1,144 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>狐影 ｜ 封鎖街区 07</title>
+
+<body><header><strong>狐影</strong><div><small>SECTOR 07　 /　 TEST</small><br>戒厳令下・封鎖街区</div></header>
+<aside>150 × 150 m <small id=fps>-- FPS</small></aside><i></i>
+
+
+
+<div id="attacks"><span class="chosen"><kbd>1</kbd>投げキス<output></output></span><span><kbd>2</kbd>ポーズ<output></output></span><span><kbd>3</kbd>息を吐く<output></output></span><span id="ultimate"><kbd>4</kbd>花封じ<output></output></span><span id="dreamArt"><kbd>9</kbd>夢霞<output></output></span><div>J で攻撃</div></div>
+
+
+
+<div id="intro"><dialog id="newStory" aria-label="最初から"><strong>第一話からやり直しますか？</strong><p>進行状況、獲得した頭部と衣装、分身の登録内容が消えます。操作や音量などの設定は残ります。</p><form method="dialog"><button autofocus value="no">キャンセル</button><button value="yes">消去して始める</button></form></dialog><div id="front">
+<label>K O G E I　 /　 07</label>
+<h1>狐<span>影</span></h1>
+<div id="loading" role="status"><progress max="100" value="5"></progress><span>タイトルを読み込み中</span></div>
+<nav><button id="launch">最初から</button><button id="freePlay">続きから</button><button id="frontPrefs">設定</button><button id="frontLook">主人公の外見</button></nav>
+</div><div class="edition">SECTOR 07　 /　 TEST BUILD</div></div>
+
+<dialog id="pausePanel" aria-labelledby="pauseName"><small>狐影　 /　 PAUSE</small><h2 id="pauseName">一時停止</h2>
+<button id="resumeGame" autofocus>ゲーム再開</button>
+<button id="pausePrefs">設定</button>
+<button id="pauseRetry">リトライ</button>
+<button id="pauseTitle">タイトルに戻る</button></dialog>
+
+<div id="episodeCard" hidden>
+ <small>EPISODE 01　 /　 CLEAR</small>
+ <h2>狐<span>影</span></h2>
+ <p>第一話　木漏れ日の社</p>
+ <button id="toCell">第二話へ　›</button>
+</div>
+
+
+<section id="labFilm"><div>EPISODE 02　 /　 1F<strong>研究所　実験区画</strong></div><p id="labCaption"></p><button id="skipLab">Enter　スキップ ▸▸</button></section>
+<section id="labHud"><b id="labGoal"></b><small id="labHint"></small><i id="labTimer"></i></section>
+
+<section id="parkNav"><span id="parkArrow">↑</span>公園まで逃げ切れ <b id="parkRange"></b></section>
+
+<div id="wardHUD"><section><small>EPISODE 04　 /　 軍管理病院　 40 × 40 m</small>
+<strong>北東の角の特別病室へ医療品を届ける</strong><span id="wardRange"></span></section>
+<aside><span data-map="wardPlan" data-width="440" data-height="440"></span>▲ 自分　 <b>● 兵士</b>　 ◆ 病室</aside>
+<footer>術・分身・変身は禁止　／　兵士から 0.5 m より離れること</footer></div>
+
+<div id="leaderHud"><small>国家解放戦線</small><strong>指揮官　／　医師</strong>
+<label>HP<span><i></i></span><output></output></label>
+<label>MP<span><i></i></span><output></output></label></div>
+<div id="raidCaption" hidden><span></span><small>Enter　スキップ ▸▸</small></div>
+
+<section id="hearingDesk" aria-live="polite"><small>EPISODE 03　／　事情聴取</small><b>日和のことを調べる</b><span></span><span></span></section>
+<template id="identity"><div id="studentCard" hidden>
+<strong>学生証</strong><img alt="立花日和"><small>学籍番号</small>24-E-576<br><small>氏名</small><b>立花 日和</b><br>
+<small>所属</small>第9セクター第3国立高校普通科<br><small>生年月日</small>新暦45年9月14日
+</div></template>
+<template id="noticeTemplate"><div id="militarySMS" hidden><small>東アジア連邦軍　／　セクター７</small><strong>事情聴取のお知らせ</strong>訪問まであと30分<br>ご家族全員、ご自宅で待機してください。</div></template>
+
+<div id="toast" role="status"></div>
+<dialog id="closet" aria-labelledby="wardtitle">
+ <div id="paper"><img alt="" id="portrait"></div>
+ <div id="panel">
+  <div><button id="closeBag" aria-label="閉じる">Esc ×</button><small id="owned"></small><h1 id="wardtitle">外見の変更</h1></div><nav aria-label="種類"><button id="clothesTab">衣装</button><button id="headsTab">頭部</button></nav>
+  <div id="outfits"></div>
+  <p>← →　種類　　↑ ↓　選択　　Enter　決定</p>
+  <button id="apply">着替える</button>
+ </div>
+</dialog>
+
+<button id="cloneHUD" title="外見・分身の編成を開く"><b>B</b>分身　0 / 4</button>
+<dialog id="summon" aria-labelledby="sumTitle">
+<button id="sumClose" style="float:right">Esc ×</button>
+<small>FOX ART　/　CUSTOMIZE</small>
+<h2 id="sumTitle">外見・分身の編成</h2>
+<div class="controls"><span class="tip">分身の画像か1〜4で選択　｜　ゲーム中は5〜8で分身1〜4を召喚・解除</span><button class="right" id="allSlots">全選択</button></div>
+<div id="squad"></div>
+<div class="controls"><button id="dismiss">全解除</button><span class="tip" id="sumStatus" role="status"></span><button class="right" id="go"></button><button id="returnGame">ゲームに戻る</button></div>
+</dialog>
+
+
+
+<button id="prefsOpen"><b>P</b>設定</button>
+<dialog id="prefs" aria-labelledby="prefTitle">
+<div class="bar"><h2 id="prefTitle">設定</h2><button id="guideTab">操作説明</button><button id="keysTab">キー割り当て</button><button id="soundTab">音量</button><button id="graphicsTab">描画</button><button id="devTab">開発者モード</button><label style="font-size:12px">Language <select id="gameLanguage" aria-label="言語 / Language"><option value="ja">日本語</option><option value="en">English</option></select></label><button id="cancelPrefs">閉じる ×</button></div>
+<div id="prefBody"></div>
+<div class="bar"><button id="defaults">初期設定に戻す</button><div id="prefMsg" role="status"></div><button id="savePrefs">保存して戻る</button></div>
+</dialog>
+
+<section id="guardPanel">
+<div class="line"><strong id="unitLabel">遠距離兵</strong><output id="guardDist"></output></div>
+<div id="netStatus" class="line" style="margin-top:7px;color:#ffbd91"></div><div class="gauge">HP<meter id="guardHp" max="100" value="100" style="--fill:#ff917d"></meter><output>100</output></div>
+<div class="gauge">MP<meter id="guardMp" max="100" value="100" style="--fill:#76cfff"></meter><output>100</output></div>
+<div class="line" id="guardStatus"><span>巡回</span><span></span></div>
+<div id="incomingStatus"></div>
+</section><div id="guardHit"></div>
+<div id="sightAlert" role="status" aria-atomic="true" hidden>
+<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 10Q12 -5 23 10Q12 25 1 10Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="4" fill="currentColor"/></svg>
+敵の視界内 <span id="sightCount"></span><span id="sightState"></span></div>
+<div id="blastAlert"></div>
+
+<dialog id="conversation" aria-labelledby="talkName" aria-describedby="talkLine">
+<div id="talkName"></div><p id="talkLine" aria-live="polite"></p><div id="talkActions"></div>
+</dialog>
+
+<div id="cinema"><div class="mark"><div>妖狐奥義</div>花封じ</div><div class="flare"></div><button id="skipCut" aria-keyshortcuts="Escape Enter"><kbd>Esc</kbd><kbd>Enter</kbd>スキップ ▸▸</button></div>
+
+<script type="application/json" id="catalog">{"outfit":[{"id":"sakura","label":"桜の巫女装束","file":null},{"id":"cardigan","label":"カーディガン制服","file":"cardigan.glb"},{"id":"offshoulder","label":"オフショルダー","file":"offshoulder.glb"},{"id":"swimsuit","label":"ワンピース水着","file":"swimsuit.glb","mpMultiplier":1.5},{"id":"office","label":"OL服","file":"office.glb"},{"id":"nurse","label":"ナース服","file":"nurse.glb"},{"id":"coat","label":"白衣","file":"coat.glb"},{"id":"sweater","label":"セーター","file":"sweater.glb"}],"head":[{"id":"fox","label":"妖狐","file":null},{"id":"twin","label":"ツインテール","file":"twintails.glb"},{"id":"pony","label":"ポニーテール","file":"ponytail.glb"},{"id":"wolfbob","label":"ウルフボブ","file":"wolfbob.glb"},{"id":"buns","label":"二つ団子結び","file":"buns.glb"},{"id":"jirai","label":"地雷系","file":"jirai.glb"},{"id":"pigtails","label":"二つ結び","file":"pigtails.glb"}]}</script>
+<div id="gateTask" hidden></div>
+<dialog id="gateClear" aria-labelledby="escapeTitle"><small>GAME CLEAR</small><h2 id="escapeTitle">セクター７ 脱出</h2><p style="color:#ffcb9f;margin-bottom:24px">衣装解放　ワンピース水着</p><button id="gateFree">自由散策に戻る</button><button id="gateTitle">タイトルに戻る</button></dialog>
+
+<div id="injury"></div>
+<section id="vitals" aria-label="主人公の体力と妖力">HP <output id="healthValue">500<span> / 500</span></output><div id="healthTrack"><div></div></div>
+<div id="powerLabel">妖力<span id="powerState"></span><output id="powerValue">100<span> / 100</span></output></div>
+<div id="powerTrack"><div></div></div></section>
+<dialog id="gameOver" aria-labelledby="lost">
+<small>戦闘不能</small><h2 id="lost">GAME OVER</h2>
+<button id="retry" autofocus><kbd>Enter</kbd>リトライ</button>
+<button id="lostTitle">タイトルに戻る</button></dialog>
+
+<div id="radar" aria-expanded="false">
+ <span class="mapRow"><span id="mapNorth">↑ N</span><span id="mapFlags"></span><span id="mapResize"></span><button id="mapFold" aria-controls="mapZoom" aria-expanded="true">−</button></span>
+ <button id="mapZoom" aria-label="ミニマップを拡大・縮小">
+ <span data-map="mapSurface" data-width="672" data-height="672"></span>
+ <span class="mapRow"><span style="--mark:#64ffe0">主人公</span><span style="--mark:#ff8bde">分身</span><span id="amonovKey" style="--mark:#49a6ff" hidden>味方</span><span style="--mark:#ff7968">敵兵</span></span>
+</button>
+</div>
+<!--The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+--><script src="three.js"></script><script src="game.js"></script></body></html>
